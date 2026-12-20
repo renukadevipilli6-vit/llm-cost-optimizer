@@ -276,3 +276,14 @@ Checked: 2026-12-20 (USD per 1M tokens)
 - Caching: automatic; no cache write fee
 
 Notes: off-peak is half of peak. Peak = 01:00-04:00 and 06:00-10:00 UTC, Mon-Fri, excluding Chinese public holidays. Engine uses peak prices by default.
+
+## Groq (open-weight models)
+Official pricing: https://console.groq.com/docs/models
+Checked: 2026-12-20
+
+- openai/gpt-oss-120b: input $[ ] / output $[ ] per MTok
+- openai/gpt-oss-20b: input $[ ] / output $[ ] per MTok
+- Cached input: [confirm from docs]
+- Batch API: [confirm discount and stacking from docs]
+
+Notes: groq.com/pricing redirects to the homepage; prices come from the GroqCloud models documentation. Free tier excluded.

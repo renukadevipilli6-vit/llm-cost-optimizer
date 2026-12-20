@@ -105,3 +105,29 @@
 - Complete the remaining provider pricing comparisons.
 - Create model quality tiers in MODEL_TIERS.md.
 - Continue developing and testing the cost calculation engine.
+
+## Groq Pricing Research – Day 3
+
+### Work Completed
+- Reviewed Groq's official model documentation.
+- Verified GPT-OSS 120B and GPT-OSS 20B prices.
+- Recorded input, cached-input, and output prices.
+- Checked the official Batch API documentation.
+- Reviewed prompt-caching rules.
+- Recorded the 50% Batch API discount.
+- Confirmed that Batch and caching discounts do not stack.
+
+### Decisions
+- Selected GPT-OSS 120B as the flagship comparison.
+- Selected GPT-OSS 20B as the smallest comparison.
+- Did not invent a separate mid-tier model.
+- Used official Groq model-page prices instead of older third-party prices.
+- Recorded cached-input pricing separately.
+- Excluded the free tier from production pricing comparisons.
+- Used Groq's rule that Batch and caching discounts cannot be combined.
+
+### Next Steps
+- Complete MODEL_TIERS.md with model quality classifications.
+- Organize provider pricing in src/lib/models.ts.
+- Develop the cost calculation engine.
+- Write unit tests for cost calculations and recommendations.
