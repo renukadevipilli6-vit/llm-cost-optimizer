@@ -70,3 +70,89 @@ Standard versus batch prices:
 - Cache writes and cache reads are charged at their respective rates, not as ordinary input tokens.
 - Batch processing is suitable for eligible asynchronous workloads; it is not the default for real-time requests.
 - Prices should be checked again before implementation because provider pricing can change.
+
+
+## OpenAI
+
+Official pricing: https://developers.openai.com/api/docs/pricing
+
+Official model list: https://developers.openai.com/api/docs/models
+
+Checked: 2026-12-20
+
+All prices are USD per 1 million tokens (MTok). Standard short-context pricing is used.
+
+### Selected models
+
+- Flagship: GPT-6.3 Astra
+  - API ID: `gpt-6.3-astra`
+  - Input: $8.00 / MTok
+  - Output: $40.00 / MTok
+
+- Mid-tier: GPT-6.2 Sol
+  - API ID: `gpt-6.2-sol`
+  - Input: $2.00 / MTok
+  - Output: $10.00 / MTok
+
+- Efficient: GPT-6.1 Terra
+  - API ID: `gpt-6.1-terra`
+  - Input: $1.00 / MTok
+  - Output: $5.00 / MTok
+
+- Smallest: GPT-6 Luna
+  - API ID: `gpt-6-luna`
+  - Input: $0.10 / MTok
+  - Output: $0.50 / MTok
+
+### Prompt caching
+
+- GPT-6.3 Astra:
+  - Cached input: $0.40 / MTok
+  - 30-minute cache write: $10.00 / MTok
+  - 12-hour cache write: $20.00 / MTok
+
+- GPT-6.2 Sol:
+  - Cached input: $0.10 / MTok
+  - 30-minute cache write: $2.50 / MTok
+  - 12-hour cache write: $5.00 / MTok
+
+- GPT-6.1 Terra:
+  - Cached input: $0.05 / MTok
+  - 30-minute cache write: $1.25 / MTok
+  - 12-hour cache write: $2.50 / MTok
+
+- GPT-6 Luna:
+  - Cached input: $0.01 / MTok
+  - 30-minute cache write: $0.125 / MTok
+  - 12-hour cache write: $0.25 / MTok
+
+### Batch API
+
+Batch prices are 50% of Standard prices for these selected models.
+
+- GPT-6.3 Astra:
+  - Input: $4.00 / MTok
+  - Output: $20.00 / MTok
+
+- GPT-6.2 Sol:
+  - Input: $1.00 / MTok
+  - Output: $5.00 / MTok
+
+- GPT-6.1 Terra:
+  - Input: $0.50 / MTok
+  - Output: $2.50 / MTok
+
+- GPT-6 Luna:
+  - Input: $0.05 / MTok
+  - Output: $0.25 / MTok
+
+### Assumptions and limitations
+
+- Selected one flagship, one mid-tier, one efficient and one smallest model.
+- These categories are our project classifications, not official OpenAI pricing labels.
+- Standard short-context rates are the default.
+- Requests above 272,000 input tokens have different long-context pricing.
+- Cache reads and cache writes use separate prices.
+- Batch processing is intended for eligible asynchronous requests.
+- Fast processing and other special service tiers are excluded from the initial calculator.
+- Prices should be checked again before implementation because provider pricing can change.
