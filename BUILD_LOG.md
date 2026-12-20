@@ -126,8 +126,37 @@
 - Excluded the free tier from production pricing comparisons.
 - Used Groq's rule that Batch and caching discounts cannot be combined.
 
+
+
 ### Next Steps
 - Complete MODEL_TIERS.md with model quality classifications.
 - Organize provider pricing in src/lib/models.ts.
 - Develop the cost calculation engine.
 - Write unit tests for cost calculations and recommendations.
+
+
+
+## Together AI Pricing Research – Day 3
+
+### Work Completed
+- Reviewed Together AI's official serverless model catalog.
+- Verified input, cached-input, and output prices for three open-weight models.
+- Checked Muse Spark Open, Muse Glimmer, and GLM-5.3-Flash model licenses.
+- Checked Batch API and caching documentation.
+- Checked the current serverless catalog for Llama models.
+- Added Together AI pricing information to PRICING_SOURCES.md.
+
+### Decisions
+- Selected Muse Spark Open as flagship.
+- Selected Muse Glimmer as mid-tier.
+- Selected GLM-5.3-Flash as the smallest model.
+- Used models from different model families because Together AI provides a multi-provider catalog.
+- Did not claim that Together AI currently offers Llama through its serverless chat catalog.
+- Recorded Batch discounts as not independently verified for the selected models.
+- Used individual cached-input prices rather than assuming one common discount.
+
+### Next Steps
+- Complete model quality classifications in MODEL_TIERS.md.
+- Organize model pricing and capabilities in src/lib/models.ts.
+- Implement the cost calculation engine.
+- Write unit tests for cost calculations and model recommendations.

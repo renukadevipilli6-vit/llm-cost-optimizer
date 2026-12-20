@@ -287,3 +287,53 @@ Checked: 2026-12-20
 - Batch API: [confirm discount and stacking from docs]
 
 Notes: groq.com/pricing redirects to the homepage; prices come from the GroqCloud models documentation. Free tier excluded.
+
+
+## 7. Together AI – Open-Weight Models
+
+**Official serverless pricing:** https://docs.together.ai/docs/serverless-models  
+**Official pricing page:** https://www.together.ai/pricing  
+**Checked:** 2026-12-20  
+**Currency:** USD per 1 million tokens  
+**Deployment:** Serverless inference
+
+### Model pricing
+
+| Role | Model | API model ID | Input | Cached input | Output |
+|---|---|---|---:|---:|---:|
+| Flagship | Muse Spark Open 816B A42B | `meta-models/Muse-Spark-Open-816B-A42B` | $1.25 | $0.15 | $4.25 |
+| Mid-tier | Muse Glimmer 30B | `meta-models/Muse-Glimmer-30B` | $0.35 | $0.04 | $1.50 |
+| Smallest | GLM-5.3-Flash | `zai-org/GLM-5.3-Flash` | $0.15 | $0.03 | $0.50 |
+
+### Open-weight verification
+
+- Muse Spark Open: Muse Model License. Model weights are available subject to the license and usage policy.
+- Muse Glimmer: Apache 2.0 license.
+- GLM-5.3-Flash: MIT license.
+
+### Pricing rules
+
+- Cached input: Each selected model has a separately listed cached-input price.
+- Cache-write fee: No separate fee listed in the pricing documentation consulted.
+- Batch API: Supported by Together AI. The general documentation describes a 50% discount for most serverless models, but individual discounted prices for these three models were not independently verified.
+- US-only inference: A 25% surcharge applies to models listed in the geo-specific pricing table. Do not automatically apply this to every model.
+- Fast, Spot, and promotional variants are excluded from this comparison.
+
+### Model selection decisions
+
+- Selected Muse Spark Open as the flagship comparison.
+- Selected Muse Glimmer as the mid-tier comparison.
+- Selected GLM-5.3-Flash as the smallest comparison.
+- Selected models from different model families because Together AI hosts models from multiple organizations.
+- Verified the open-weight status using the respective model licenses.
+- The current serverless chat catalog checked on December 20, 2026, did not list a Llama model.
+- Used the official serverless documentation table consistently for all three models.
+
+### Official sources
+
+- https://docs.together.ai/docs/serverless-models
+- https://www.together.ai/pricing
+- https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4
+- https://huggingface.co/meta-models/Muse-Glimmer-30B
+- https://huggingface.co/zai-org/GLM-5.3-Flash
+- https://docs.together.ai/docs/changelog
