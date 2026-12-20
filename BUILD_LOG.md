@@ -54,3 +54,28 @@
 - Create and organize model quality tiers in `MODEL_TIERS.md`.
 - Begin implementing the LLM cost calculation engine.
 - Write and run unit tests for cost calculations.
+
+
+## Mistral Pricing Research – Day 3
+
+### Work Completed
+- Reviewed Mistral's official API pricing documentation.
+- Compared Standard input, cached-input, and output prices.
+- Recorded Mistral Large 4, Mistral 5 Flash, and Mistral 5 Nano.
+- Reviewed Mistral's prompt-caching documentation.
+- Verified the official 50% Batch API discount.
+
+### Decisions
+- Selected Large 4 as the flagship model.
+- Selected 5 Flash as the mid-tier model.
+- Selected 5 Nano as the smallest model.
+- Used official published Standard prices.
+- Recorded cached-input prices individually instead of applying one common multiplier.
+- Excluded regional inference and Priority pricing from the comparison.
+- Marked unavailable cached-input prices as not listed instead of assuming a discount.
+
+### Next Steps
+- Research DeepSeek API pricing.
+- Complete the remaining provider pricing comparisons.
+- Organize model quality tiers in MODEL_TIERS.md.
+- Continue developing the cost calculation engine.

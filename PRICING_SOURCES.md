@@ -220,3 +220,46 @@ Checked: 2026-12-20 (paid tier, Standard processing)
 - Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`): input $0.30 / output $2.50. Cache read $0.03, storage $1.00 per MTok per hour. Batch $0.15 / $1.25.
 
 Notes: no cache write fee. Free-tier prices excluded (data used to improve products). Priority, Flex and Contributor tiers excluded.
+
+
+
+## 4. Mistral AI
+
+**Official pricing source:** https://docs.mistral.ai/inference/pricing?currency=usd  
+**Prompt caching source:** https://docs.mistral.ai/inference/conversations/advanced/prompt-caching  
+**Checked:** 2026-12-20  
+**Currency:** USD per 1 million tokens  
+**Pricing tier:** Standard, global inference
+
+| Role | Model | API model ID | Input | Cached input | Output |
+|---|---|---|---:|---:|---:|
+| Flagship | Mistral Large 4 | `mistral-large-4-0` | $0.70 | $0.07 | $2.10 |
+| Mid-tier | Mistral 5 Flash | `mistral-5-flash` | $0.21 | $0.025 | $0.60 |
+| Smallest | Mistral 5 Nano | `mistral-5-nano` | $0.105 | $0.0125 | $0.30 |
+
+**Additional models:**
+
+| Model | Input | Cached input | Output |
+|---|---:|---:|---:|
+| Mistral Small 4 | $0.15 | Not listed | $0.60 |
+| Ministral 3 (3B) | $0.10 | Not listed | $0.10 |
+
+**Pricing notes:**
+- Batch API: Official Mistral FAQ confirms a 50% discount on Batch API requests. Individual Batch prices were not independently copied from the pricing tab.
+- Cache-write fee: No separate cache-write fee is specified in the prompt-caching documentation.
+- Cached input: Use the individual cached-input prices in the Standard pricing table where available.
+- For models with no cached-input price listed, do not assume a cached-input discount in the cost engine.
+- Regional inference: Adds 10% to standard list pricing; excluded from this comparison.
+- Priority tier: Excluded from this comparison.
+
+**Model selection decisions:**
+- Mistral Large 4 is selected as flagship based on its position as Mistral's high-capability generalist model.
+- Mistral 5 Flash is selected as the mid-tier comparison.
+- Mistral 5 Nano is selected as the smallest and lowest-priced comparison.
+- These roles are project classifications, not official Mistral pricing categories.
+
+**Official sources:**
+- https://docs.mistral.ai/inference/pricing?currency=usd
+- https://docs.mistral.ai/inference/conversations/advanced/prompt-caching
+- https://docs.mistral.ai/resources/faq
+- https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview
