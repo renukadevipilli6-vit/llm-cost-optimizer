@@ -160,3 +160,24 @@
 - Organize model pricing and capabilities in src/lib/models.ts.
 - Implement the cost calculation engine.
 - Write unit tests for cost calculations and model recommendations.
+
+
+## Model Tier Research – Day 3
+
+### Work Completed
+- Created `MODEL_TIERS.md` to document model quality tiers.
+- Defined three quality levels: Frontier, Strong and Adequate.
+- Identified six task categories: chat, classification and extraction, summarisation, code generation, RAG and agentic tasks.
+- Listed public benchmark sources for evaluating model performance.
+- Prepared a draft model placement table for further verification.
+
+### Research and Verification
+- Model rankings and benchmark scores still need to be verified against reliable sources.
+- Models without sufficient evidence will not be assigned a tier.
+- Task-specific performance will be considered rather than relying on one overall score.
+
+### Next Steps
+- Verify benchmark evidence and complete `MODEL_TIERS.md`.
+- Finalise model placements based on verified evidence.
+- Create `src/lib/models.ts` with model IDs, pricing and quality-tier information.
+- Begin developing and testing the cost calculation engine.
