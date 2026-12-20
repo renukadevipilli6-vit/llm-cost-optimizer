@@ -34,3 +34,23 @@
 - Develop the LLM cost calculation engine.
 - Create model pricing data.
 - Write unit tests for cost calculations.
+
+## Pricing Research – Day 3
+
+### Work Completed
+- Reviewed Google's official Gemini pricing documentation.
+- Recorded the current input and output prices for Gemini models.
+- Added Gemini model pricing information to `PRICING_SOURCES.md`.
+- Recorded cached input pricing where published.
+- Checked the availability status of Gemini 4 Argon.
+
+### Pricing Research Notes
+- Used the published pricing effective on December 20, 2026.
+- Avoided using outdated introductory prices.
+- Recorded the official Google pricing documentation as the source.
+
+### Next Steps
+- Complete pricing research for the remaining LLM providers.
+- Create and organize model quality tiers in `MODEL_TIERS.md`.
+- Begin implementing the LLM cost calculation engine.
+- Write and run unit tests for cost calculations.

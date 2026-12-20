@@ -209,3 +209,14 @@ All prices are per MTok.
 - Keep input and output prices separate.
 - Distinguish Standard, cached, cache-write and Batch prices.
 - Recheck prices before using them in the cost engine.
+
+
+## Google Gemini
+Official pricing: https://ai.google.dev/gemini-api/docs/pricing
+Checked: 2026-12-20 (paid tier, Standard processing)
+
+- Gemini 4 Argon (`gemini-4-argon`): input $4.00 / output $20.00 per MTok from 2026-12-01 (introductory $2.00 / $10.00 ended 2026-11-30). Cache read $0.20 (implicit caching only). Batch $2.00 / $10.00.
+- Gemini 3.8 Flash (`gemini-3.8-flash`): input $0.75 / output $3.75 through 2026-12-31; $1.50 / $7.50 from 2027-01-01. Cache read $0.075 (from 2027-01-01: $0.15), storage $0.50 per MTok per hour (from 2027-01-01: $1.00). Batch $0.375 / $1.875.
+- Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`): input $0.30 / output $2.50. Cache read $0.03, storage $1.00 per MTok per hour. Batch $0.15 / $1.25.
+
+Notes: no cache write fee. Free-tier prices excluded (data used to improve products). Priority, Flex and Contributor tiers excluded.
