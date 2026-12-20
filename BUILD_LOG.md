@@ -181,3 +181,27 @@
 - Finalise model placements based on verified evidence.
 - Create `src/lib/models.ts` with model IDs, pricing and quality-tier information.
 - Begin developing and testing the cost calculation engine.
+
+
+
+## Cost Engine Development
+
+### Work Completed
+- Created the cost engine in `src/lib/engine/index.ts`.
+- Implemented the monthly cost calculation.
+- Added model downgrade, caching, batch processing and routing logic.
+- Added Meterline's 20% discount as an assignment assumption.
+- Created unit tests for cost calculations and optimisation logic.
+
+### Assumptions
+- Cache hit rate: 90%.
+- Hours per month: 730.
+- Meterline discount: 20%.
+- Routing share for good-enough quality: 30%.
+- Routing share for cheapest quality: 50%.
+- Routing share for frontier quality: 0%.
+
+### Verification
+- Tests: [record actual result]
+- TypeScript: [record actual result]
+- ESLint: [record actual result]
