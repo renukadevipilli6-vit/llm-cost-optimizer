@@ -1,78 +1,14 @@
-## Anthropic
+# LLM Cost Optimizer — Pricing Sources
 
-Official pricing: https://platform.claude.com/docs/en/about-claude/pricing
+All prices are in USD per 1 million tokens (MTok), unless otherwise stated.
 
-Official model list: https://platform.claude.com/docs/en/models/overview
+Research date: 2026-12-20
 
-Checked: 2026-12-20
+Prices are based on official provider documentation. Model categories such as flagship, mid-tier and smallest are project classifications, not necessarily official provider categories.
 
-All prices are USD per 1 million tokens (MTok). Standard global pricing is used.
+---
 
-### Selected models
-
-- Flagship: Claude Opus 5.5
-  - API ID: `claude-opus-5-5`
-  - Input: $4.00 / MTok
-  - Output: $20.00 / MTok
-
-- Mid-tier: Claude Sonnet 5.5
-  - API ID: `claude-sonnet-5-5`
-  - Input: $2.00 / MTok
-  - Output: $10.00 / MTok
-
-- Smallest: Claude Haiku 5.5
-  - API ID: `claude-haiku-5-5`
-  - Input: $0.10 / MTok for prompts up to 100,000 tokens
-  - Output: $0.50 / MTok for prompts up to 100,000 tokens
-  - For prompts over 100,000 tokens: input $0.50 / MTok and output $2.50 / MTok
-
-### Prompt caching
-
-- Claude Opus 5.5:
-  - 5-minute cache write: $5.00 / MTok
-  - 1-hour cache write: $8.00 / MTok
-  - Cache read: $0.20 / MTok
-
-- Claude Sonnet 5.5:
-  - 5-minute cache write: $2.50 / MTok
-  - 1-hour cache write: $4.00 / MTok
-  - Cache read: $0.10 / MTok
-
-- Claude Haiku 5.5 (prompts up to 100,000 tokens):
-  - 5-minute cache write: $0.125 / MTok
-  - 1-hour cache write: $0.20 / MTok
-  - Cache read: $0.01 / MTok
-
-### Batch API
-
-Anthropic offers a 50% discount on input and output token prices through the Message Batches API.
-
-Standard versus batch prices:
-
-- Claude Opus 5.5:
-  - Standard: input $4.00 / output $20.00
-  - Batch: input $2.00 / output $10.00
-
-- Claude Sonnet 5.5:
-  - Standard: input $2.00 / output $10.00
-  - Batch: input $1.00 / output $5.00
-
-- Claude Haiku 5.5 (prompts up to 100,000 tokens):
-  - Standard: input $0.10 / output $0.50
-  - Batch: input $0.05 / output $0.25
-
-### Assumptions and limitations
-
-- Selected one flagship, one mid-tier and one low-cost model.
-- These categories are our classifications, not official Anthropic pricing labels.
-- Standard global pricing is used as the default.
-- Haiku has different pricing for prompts above 100,000 tokens.
-- Cache writes and cache reads are charged at their respective rates, not as ordinary input tokens.
-- Batch processing is suitable for eligible asynchronous workloads; it is not the default for real-time requests.
-- Prices should be checked again before implementation because provider pricing can change.
-
-
-## OpenAI
+# 1. OpenAI
 
 Official pricing: https://developers.openai.com/api/docs/pricing
 
@@ -80,79 +16,196 @@ Official model list: https://developers.openai.com/api/docs/models
 
 Checked: 2026-12-20
 
-All prices are USD per 1 million tokens (MTok). Standard short-context pricing is used.
+Pricing type: Standard API pricing, short context.
 
-### Selected models
+## Selected models
 
-- Flagship: GPT-6.3 Astra
-  - API ID: `gpt-6.3-astra`
-  - Input: $8.00 / MTok
-  - Output: $40.00 / MTok
+### Flagship — GPT-6.3 Astra
 
-- Mid-tier: GPT-6.2 Sol
-  - API ID: `gpt-6.2-sol`
-  - Input: $2.00 / MTok
-  - Output: $10.00 / MTok
+- API ID: `gpt-6.3-astra`
+- Input: $8.00 / MTok
+- Output: $40.00 / MTok
 
-- Efficient: GPT-6.1 Terra
-  - API ID: `gpt-6.1-terra`
-  - Input: $1.00 / MTok
-  - Output: $5.00 / MTok
+### Mid-tier — GPT-6.2 Sol
 
-- Smallest: GPT-6 Luna
-  - API ID: `gpt-6-luna`
-  - Input: $0.10 / MTok
-  - Output: $0.50 / MTok
+- API ID: `gpt-6.2-sol`
+- Input: $2.00 / MTok
+- Output: $10.00 / MTok
 
-### Prompt caching
+### Efficient — GPT-6.1 Terra
 
-- GPT-6.3 Astra:
-  - Cached input: $0.40 / MTok
-  - 30-minute cache write: $10.00 / MTok
-  - 12-hour cache write: $20.00 / MTok
+- API ID: `gpt-6.1-terra`
+- Input: $1.00 / MTok
+- Output: $5.00 / MTok
 
-- GPT-6.2 Sol:
-  - Cached input: $0.10 / MTok
-  - 30-minute cache write: $2.50 / MTok
-  - 12-hour cache write: $5.00 / MTok
+### Smallest — GPT-6 Luna
 
-- GPT-6.1 Terra:
-  - Cached input: $0.05 / MTok
-  - 30-minute cache write: $1.25 / MTok
-  - 12-hour cache write: $2.50 / MTok
+- API ID: `gpt-6-luna`
+- Input: $0.10 / MTok
+- Output: $0.50 / MTok
 
-- GPT-6 Luna:
-  - Cached input: $0.01 / MTok
-  - 30-minute cache write: $0.125 / MTok
-  - 12-hour cache write: $0.25 / MTok
+## Prompt caching
 
-### Batch API
+| Model | Cached input | 30-minute write | 12-hour write |
+|---|---:|---:|---:|
+| GPT-6.3 Astra | $0.40 | $10.00 | $20.00 |
+| GPT-6.2 Sol | $0.10 | $2.50 | $5.00 |
+| GPT-6.1 Terra | $0.05 | $1.25 | $2.50 |
+| GPT-6 Luna | $0.01 | $0.125 | $0.25 |
 
-Batch prices are 50% of Standard prices for these selected models.
+All prices are per MTok.
 
-- GPT-6.3 Astra:
-  - Input: $4.00 / MTok
-  - Output: $20.00 / MTok
+## Long-context pricing
 
-- GPT-6.2 Sol:
-  - Input: $1.00 / MTok
-  - Output: $5.00 / MTok
+For requests above 272,000 input tokens, Long-context rates apply to the entire request.
 
-- GPT-6.1 Terra:
+| Model | Input | Output | Cached input |
+|---|---:|---:|---:|
+| GPT-6.3 Astra | $16.00 | $60.00 | $0.80 |
+| GPT-6.2 Sol | $4.00 | $15.00 | $0.20 |
+| GPT-6.1 Terra | $2.00 | $7.50 | $0.10 |
+| GPT-6 Luna | $0.20 | $0.75 | $0.02 |
+
+Long-context cache-write prices:
+
+| Model | 30-minute write | 12-hour write |
+|---|---:|---:|
+| GPT-6.3 Astra | $20.00 | $40.00 |
+| GPT-6.2 Sol | $5.00 | $10.00 |
+| GPT-6.1 Terra | $2.50 | $5.00 |
+| GPT-6 Luna | $0.25 | $0.50 |
+
+## Batch API pricing
+
+| Model | Batch input | Batch output |
+|---|---:|---:|
+| GPT-6.3 Astra | $4.00 | $20.00 |
+| GPT-6.2 Sol | $1.00 | $5.00 |
+| GPT-6.1 Terra | $0.50 | $2.50 |
+| GPT-6 Luna | $0.05 | $0.25 |
+
+Batch prices are per MTok.
+
+Batch caching prices are also available separately. They should be represented independently in the cost engine.
+
+## Assumptions and limitations
+
+- Selected one flagship, one mid-tier, one efficient and one smallest model.
+- Short-context Standard pricing is the default.
+- Long-context rates apply above 272,000 input tokens.
+- Cache reads and cache writes have separate prices.
+- Batch API is for eligible asynchronous workloads.
+- Fast and Ultrafast processing modes are excluded from the initial calculator.
+- Prices may change and should be rechecked before production use.
+
+---
+
+# 2. Anthropic
+
+Official pricing: https://platform.claude.com/docs/en/about-claude/pricing
+
+Official model list: https://platform.claude.com/docs/en/models/overview
+
+Checked: 2026-12-20
+
+Pricing type: Standard global Claude API pricing.
+
+## Selected models
+
+### Flagship — Claude Fable 5.2
+
+- API ID: `claude-fable-5-2`
+- Input: $8.00 / MTok
+- Output: $40.00 / MTok
+
+### Mid-tier — Claude Sonnet 5.5
+
+- API ID: `claude-sonnet-5-5`
+- Input: $2.00 / MTok
+- Output: $10.00 / MTok
+
+### Smallest — Claude Haiku 5.5
+
+- API ID: `claude-haiku-5-5`
+- Input: $0.10 / MTok for prompts up to 100,000 tokens
+- Output: $0.50 / MTok for prompts up to 100,000 tokens
+- For prompts over 100,000 tokens:
   - Input: $0.50 / MTok
   - Output: $2.50 / MTok
 
-- GPT-6 Luna:
-  - Input: $0.05 / MTok
-  - Output: $0.25 / MTok
+### Additional comparison model — Claude Opus 5.5
 
-### Assumptions and limitations
+- API ID: `claude-opus-5-5`
+- Input: $4.00 / MTok
+- Output: $20.00 / MTok
 
-- Selected one flagship, one mid-tier, one efficient and one smallest model.
-- These categories are our project classifications, not official OpenAI pricing labels.
-- Standard short-context rates are the default.
-- Requests above 272,000 input tokens have different long-context pricing.
-- Cache reads and cache writes use separate prices.
-- Batch processing is intended for eligible asynchronous requests.
-- Fast processing and other special service tiers are excluded from the initial calculator.
-- Prices should be checked again before implementation because provider pricing can change.
+Opus 5.5 is included as an additional comparison model. Fable 5.2 is the selected flagship because Anthropic lists it above Opus 5.5 for demanding reasoning and long-horizon agentic work.
+
+## Prompt caching
+
+| Model | 5-minute cache write | 1-hour cache write | Cache read |
+|---|---:|---:|---:|
+| Claude Fable 5.2 | $10.00 | $16.00 | $0.20 |
+| Claude Sonnet 5.5 | $2.50 | $4.00 | $0.10 |
+| Claude Haiku 5.5 (up to 100K) | $0.125 | $0.20 | $0.01 |
+| Claude Haiku 5.5 (over 100K) | $0.625 | $1.00 | $0.05 |
+| Claude Opus 5.5 | $5.00 | $8.00 | $0.20 |
+
+All prices are per MTok.
+
+## Batch API pricing
+
+Anthropic offers a 50% discount on eligible input and output tokens through the Message Batches API.
+
+| Model | Batch input | Batch output |
+|---|---:|---:|
+| Claude Fable 5.2 | $4.00 | $20.00 |
+| Claude Sonnet 5.5 | $1.00 | $5.00 |
+| Claude Haiku 5.5 (up to 100K) | $0.05 | $0.25 |
+| Claude Haiku 5.5 (over 100K) | $0.25 | $1.25 |
+| Claude Opus 5.5 | $2.00 | $10.00 |
+
+All prices are per MTok.
+
+## Assumptions and limitations
+
+- Selected one flagship, one mid-tier and one smallest model.
+- Claude Opus 5.5 is included as an additional comparison model.
+- These categories are project classifications.
+- Haiku has different pricing for prompts above 100,000 tokens.
+- Cache writes and cache reads have separate prices.
+- Batch processing is suitable for eligible asynchronous workloads.
+- Anthropic confirms that prompt caching and Batch API discounts can be combined.
+- Standard global pricing is used; regional inference premiums are excluded.
+- Prices may change and should be rechecked before production use.
+
+---
+
+# Sources and research notes
+
+## Official provider sources
+
+1. OpenAI pricing:
+   https://developers.openai.com/api/docs/pricing
+
+2. OpenAI models:
+   https://developers.openai.com/api/docs/models
+
+3. OpenAI prompt caching:
+   https://developers.openai.com/api/docs/guides/prompt-caching
+
+4. Anthropic pricing:
+   https://platform.claude.com/docs/en/about-claude/pricing
+
+5. Anthropic model overview:
+   https://platform.claude.com/docs/en/models/overview
+
+## General research rules
+
+- Use official provider pricing pages as the primary source.
+- Record exact API model IDs.
+- Do not assume that all providers support the same caching features.
+- Record unavailable features as "Not offered" rather than inventing prices.
+- Keep input and output prices separate.
+- Distinguish Standard, cached, cache-write and Batch prices.
+- Recheck prices before using them in the cost engine.
