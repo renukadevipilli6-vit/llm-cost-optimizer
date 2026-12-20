@@ -263,3 +263,16 @@ Notes: no cache write fee. Free-tier prices excluded (data used to improve produ
 - https://docs.mistral.ai/inference/conversations/advanced/prompt-caching
 - https://docs.mistral.ai/resources/faq
 - https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview
+
+
+## DeepSeek
+Official pricing: https://api-docs.deepseek.com/quick_start/pricing
+Checked: 2026-12-20 (USD per 1M tokens)
+
+- deepseek-v4-pro (flagship): peak — cache hit $0.044 / cache miss $1.32 / output $3.96; off-peak — $0.022 / $0.66 / $1.98
+- deepseek-flash (smallest): peak — cache hit $0.006 / cache miss $0.30 / output $1.20; off-peak — $0.003 / $0.15 / $0.60
+- Mid-tier: not offered (DeepSeek lists two models only)
+- Batch API: not offered
+- Caching: automatic; no cache write fee
+
+Notes: off-peak is half of peak. Peak = 01:00-04:00 and 06:00-10:00 UTC, Mon-Fri, excluding Chinese public holidays. Engine uses peak prices by default.

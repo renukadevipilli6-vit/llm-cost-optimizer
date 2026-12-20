@@ -79,3 +79,29 @@
 - Complete the remaining provider pricing comparisons.
 - Organize model quality tiers in MODEL_TIERS.md.
 - Continue developing the cost calculation engine.
+
+
+## DeepSeek Pricing Research – Day 3
+
+### Work Completed
+- Reviewed DeepSeek's official API pricing documentation.
+- Recorded peak and off-peak input and output prices.
+- Recorded separate cache-hit and cache-miss prices.
+- Reviewed the official context-caching documentation.
+- Checked the model context length and API model names.
+- Added DeepSeek pricing research to PRICING_SOURCES.md.
+
+### Decisions
+- Recorded the two models listed by DeepSeek.
+- Did not invent a mid-tier model because no separate mid-tier is listed.
+- Selected peak pricing as the conservative default for cost estimates.
+- Recorded off-peak pricing separately because it is 50% cheaper.
+- Documented the V4 Pro routing notice and the discrepancy with its displayed pricing table.
+- Used separate cache-hit and cache-miss token counts for cost calculations.
+- Did not assume a batch discount because batch pricing was not listed in the documentation consulted.
+
+### Next Steps
+- Research hosted open-weight model pricing through Groq or Together AI.
+- Complete the remaining provider pricing comparisons.
+- Create model quality tiers in MODEL_TIERS.md.
+- Continue developing and testing the cost calculation engine.
